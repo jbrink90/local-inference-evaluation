@@ -1,0 +1,108 @@
+{
+  "executive": {
+    "key": "d1bcfc21b0c73591",
+    "exit": 0,
+    "status": "ok",
+    "durationMs": 144291,
+    "runId": "fcf8cc13254dc7ca",
+    "sessionId": "152b0ab59022cdde",
+    "terminalReceipt": {
+      "requested": {
+        "provider": "betelgeuse",
+        "model": "local-agent"
+      },
+      "effective": {
+        "provider": "betelgeuse",
+        "model": "local-agent",
+        "responseModel": "local-agent"
+      },
+      "successfulToolNames": [
+        "sessions_yield",
+        "sessions_spawn",
+        "agents_wait"
+      ],
+      "rerouted": false,
+      "terminalDisposition": "visible",
+      "runId": "fcf8cc13254dc7ca",
+      "sessionId": "152b0ab59022cdde"
+    },
+    "trace": {
+      "winnerProvider": "betelgeuse",
+      "winnerModel": "local-agent",
+      "attempts": [
+        {
+          "provider": "betelgeuse",
+          "model": "local-agent",
+          "result": "success",
+          "stage": "assistant"
+        }
+      ],
+      "fallbackUsed": false,
+      "runner": "embedded"
+    },
+    "final": "{\"ALPHA\": 55, \"BETA\": 85}"
+  },
+  "inventoryExit": 0,
+  "sessions": [
+    {
+      "agentId": "executive",
+      "modelProvider": "openai",
+      "model": "gpt-6-luna",
+      "runtimeMs": 144436,
+      "status": "done",
+      "abortedLastRun": false,
+      "startedAt": 1797907621958,
+      "endedAt": 1797907766394,
+      "key": "d1bcfc21b0c73591",
+      "lastRunId": "fcf8cc13254dc7ca",
+      "sessionId": "152b0ab59022cdde",
+      "childSessions": [
+        "4c8b3137342a9918",
+        "78e94b95bef869b1"
+      ]
+    },
+    {
+      "agentId": "reflection",
+      "modelProvider": "betelgeuse",
+      "model": "local-agent",
+      "runtimeMs": 46062,
+      "status": "done",
+      "startedAt": 1797907716204,
+      "endedAt": 1797907761720,
+      "key": "78e94b95bef869b1",
+      "lastRunId": "886ca8ad0a14b5d5",
+      "sessionId": "b5d1bbfc57c4d8ed",
+      "parentSessionKey": "d1bcfc21b0c73591",
+      "spawnedBy": "d1bcfc21b0c73591"
+    },
+    {
+      "agentId": "knowledge",
+      "modelProvider": "betelgeuse",
+      "model": "local-agent",
+      "runtimeMs": 39866,
+      "status": "done",
+      "startedAt": 1797907715852,
+      "endedAt": 1797907754714,
+      "key": "4c8b3137342a9918",
+      "lastRunId": "18995a95701354ba",
+      "sessionId": "94eebc0ecc56c49e",
+      "parentSessionKey": "d1bcfc21b0c73591",
+      "spawnedBy": "d1bcfc21b0c73591"
+    }
+  ],
+  "childHistoryExitCodes": [
+    1,
+    1
+  ],
+  "restores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

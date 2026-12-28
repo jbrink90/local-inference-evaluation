@@ -1,0 +1,17 @@
+{
+  "preset": "standard",
+  "url": "http://127.0.0.1:18763/v1/chat/completions",
+  "model": "local-agent",
+  "catalog_sizes": [
+    19
+  ],
+  "repetitions": 5,
+  "seed": 2026,
+  "category": null,
+  "case": null,
+  "temperature": 0.0,
+  "max_tokens": 192,
+  "timeout": 300.0,
+  "round_trip": false,
+  "shuffle": true
+}

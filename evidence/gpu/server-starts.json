@@ -1,0 +1,382 @@
+[
+  {
+    "log": "server-00.log",
+    "lines": [
+      "0.00.083.828 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.083.879 I bel config: ctx=8192 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.381.951 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'",
+      "0.01.389.282 I srv  server_run_i: model loaded",
+      "0.03.461.779 I slot print_timing: id  0 | task 0 | prompt eval time =     398.67 ms /  1313 tokens (    0.30 ms per token,  3293.45 tokens per second)",
+      "0.03.461.784 I slot print_timing: id  0 | task 0 |        eval time =    1520.27 ms /   128 tokens (   11.97 ms per token,    83.54 tokens per second)",
+      "0.05.061.083 I slot print_timing: id  0 | task 129 | prompt eval time =      12.33 ms /     1 tokens (   12.33 ms per token,    81.09 tokens per second)",
+      "0.05.061.090 I slot print_timing: id  0 | task 129 |        eval time =    1514.14 ms /   128 tokens (   11.92 ms per token,    83.88 tokens per second)",
+      "0.09.658.156 I slot print_timing: id  0 | task 258 | prompt eval time =    2641.70 ms /  7813 tokens (    0.34 ms per token,  2957.56 tokens per second)",
+      "0.09.658.162 I slot print_timing: id  0 | task 258 |        eval time =    1883.19 ms /   128 tokens (   14.83 ms per token,    67.44 tokens per second)",
+      "0.11.663.464 I slot print_timing: id  0 | task 390 | prompt eval time =      17.57 ms /     1 tokens (   17.57 ms per token,    56.92 tokens per second)",
+      "0.11.663.472 I slot print_timing: id  0 | task 390 |        eval time =    1882.61 ms /   128 tokens (   14.82 ms per token,    67.46 tokens per second)",
+      "0.12.230.729 I slot print_timing: id  0 | task 519 | prompt eval time =      51.90 ms /   149 tokens (    0.35 ms per token,  2870.91 tokens per second)",
+      "0.12.230.738 I slot print_timing: id  0 | task 519 |        eval time =     218.57 ms /    20 tokens (   11.50 ms per token,    86.93 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-01.log",
+    "lines": [
+      "0.00.080.236 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.080.279 I bel config: ctx=8192 kv=q8_0/q8_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.342.703 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'",
+      "0.01.349.572 I srv  server_run_i: model loaded",
+      "0.03.508.520 I slot print_timing: id  0 | task 0 | prompt eval time =     419.42 ms /  1313 tokens (    0.32 ms per token,  3130.53 tokens per second)",
+      "0.03.508.526 I slot print_timing: id  0 | task 0 |        eval time =    1605.52 ms /   128 tokens (   12.64 ms per token,    79.10 tokens per second)",
+      "0.05.204.191 I slot print_timing: id  0 | task 129 | prompt eval time =      13.08 ms /     1 tokens (   13.08 ms per token,    76.48 tokens per second)",
+      "0.05.204.197 I slot print_timing: id  0 | task 129 |        eval time =    1598.77 ms /   128 tokens (   12.59 ms per token,    79.44 tokens per second)",
+      "0.10.259.158 I slot print_timing: id  0 | task 258 | prompt eval time =    2813.94 ms /  7813 tokens (    0.36 ms per token,  2776.53 tokens per second)",
+      "0.10.259.164 I slot print_timing: id  0 | task 258 |        eval time =    2171.03 ms /   128 tokens (   17.09 ms per token,    58.50 tokens per second)",
+      "0.12.531.062 I slot print_timing: id  0 | task 390 | prompt eval time =      20.07 ms /     1 tokens (   20.07 ms per token,    49.82 tokens per second)",
+      "0.12.531.066 I slot print_timing: id  0 | task 390 |        eval time =    2170.09 ms /   128 tokens (   17.09 ms per token,    58.52 tokens per second)",
+      "0.12.999.965 I slot print_timing: id  0 | task 519 | prompt eval time =      55.54 ms /   149 tokens (    0.37 ms per token,  2682.70 tokens per second)",
+      "0.12.999.971 I slot print_timing: id  0 | task 519 |        eval time =     226.98 ms /    20 tokens (   11.95 ms per token,    83.71 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-02.log",
+    "lines": [
+      "0.00.098.016 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.098.069 I bel config: ctx=8192 kv=q4_0/q4_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.384.742 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'",
+      "0.01.392.928 I srv  server_run_i: model loaded",
+      "0.03.527.679 I slot print_timing: id  0 | task 0 | prompt eval time =     421.98 ms /  1313 tokens (    0.32 ms per token,  3111.56 tokens per second)",
+      "0.03.527.685 I slot print_timing: id  0 | task 0 |        eval time =    1607.22 ms /   128 tokens (   12.66 ms per token,    79.02 tokens per second)",
+      "0.05.226.283 I slot print_timing: id  0 | task 129 | prompt eval time =      13.11 ms /     1 tokens (   13.11 ms per token,    76.27 tokens per second)",
+      "0.05.226.289 I slot print_timing: id  0 | task 129 |        eval time =    1606.36 ms /   128 tokens (   12.65 ms per token,    79.06 tokens per second)",
+      "0.10.299.012 I slot print_timing: id  0 | task 258 | prompt eval time =    2811.67 ms /  7813 tokens (    0.36 ms per token,  2778.77 tokens per second)",
+      "0.10.299.020 I slot print_timing: id  0 | task 258 |        eval time =    2186.42 ms /   128 tokens (   17.22 ms per token,    58.09 tokens per second)",
+      "0.12.604.923 I slot print_timing: id  0 | task 390 | prompt eval time =      20.28 ms /     1 tokens (   20.28 ms per token,    49.31 tokens per second)",
+      "0.12.604.929 I slot print_timing: id  0 | task 390 |        eval time =    2183.29 ms /   128 tokens (   17.19 ms per token,    58.17 tokens per second)",
+      "0.13.020.026 I slot print_timing: id  0 | task 519 | prompt eval time =      54.88 ms /   149 tokens (    0.37 ms per token,  2715.16 tokens per second)",
+      "0.13.020.033 I slot print_timing: id  0 | task 519 |        eval time =     226.08 ms /    20 tokens (   11.90 ms per token,    84.04 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-03.log",
+    "lines": [
+      "0.00.081.647 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.081.689 I bel config: ctx=16384 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.388.323 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'",
+      "0.01.395.373 I srv  server_run_i: model loaded",
+      "0.03.402.843 I slot print_timing: id  0 | task 0 | prompt eval time =     393.10 ms /  1313 tokens (    0.30 ms per token,  3340.15 tokens per second)",
+      "0.03.402.848 I slot print_timing: id  0 | task 0 |        eval time =    1519.94 ms /   128 tokens (   11.97 ms per token,    83.56 tokens per second)",
+      "0.05.002.148 I slot print_timing: id  0 | task 129 | prompt eval time =      12.40 ms /     1 tokens (   12.40 ms per token,    80.64 tokens per second)",
+      "0.05.002.154 I slot print_timing: id  0 | task 129 |        eval time =    1515.40 ms /   128 tokens (   11.93 ms per token,    83.81 tokens per second)",
+      "0.09.652.684 I slot print_timing: id  0 | task 258 | prompt eval time =    2674.08 ms /  7813 tokens (    0.34 ms per token,  2921.75 tokens per second)",
+      "0.09.652.690 I slot print_timing: id  0 | task 258 |        eval time =    1888.64 ms /   128 tokens (   14.87 ms per token,    67.24 tokens per second)",
+      "0.11.633.334 I slot print_timing: id  0 | task 390 | prompt eval time =      17.45 ms /     1 tokens (   17.45 ms per token,    57.32 tokens per second)",
+      "0.11.633.341 I slot print_timing: id  0 | task 390 |        eval time =    1884.89 ms /   128 tokens (   14.84 ms per token,    67.38 tokens per second)",
+      "0.12.194.216 I slot print_timing: id  0 | task 519 | prompt eval time =      52.17 ms /   149 tokens (    0.35 ms per token,  2856.27 tokens per second)",
+      "0.12.194.222 I slot print_timing: id  0 | task 519 |        eval time =     218.20 ms /    20 tokens (   11.48 ms per token,    87.08 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-04.log",
+    "lines": [
+      "0.00.080.395 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.080.442 I bel config: ctx=16384 kv=q8_0/q8_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.367.747 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'",
+      "0.01.374.112 I srv  server_run_i: model loaded",
+      "0.03.525.140 I slot print_timing: id  0 | task 0 | prompt eval time =     416.09 ms /  1313 tokens (    0.32 ms per token,  3155.57 tokens per second)",
+      "0.03.525.146 I slot print_timing: id  0 | task 0 |        eval time =    1608.33 ms /   128 tokens (   12.66 ms per token,    78.96 tokens per second)",
+      "0.05.220.871 I slot print_timing: id  0 | task 129 | prompt eval time =      13.08 ms /     1 tokens (   13.08 ms per token,    76.45 tokens per second)",
+      "0.05.220.879 I slot print_timing: id  0 | task 129 |        eval time =    1605.33 ms /   128 tokens (   12.64 ms per token,    79.11 tokens per second)",
+      "0.10.335.429 I slot print_timing: id  0 | task 258 | prompt eval time =    2831.45 ms /  7813 tokens (    0.36 ms per token,  2759.37 tokens per second)",
+      "0.10.335.436 I slot print_timing: id  0 | task 258 |        eval time =    2176.77 ms /   128 tokens (   17.14 ms per token,    58.34 tokens per second)",
+      "0.12.612.982 I slot print_timing: id  0 | task 390 | prompt eval time =      20.27 ms /     1 tokens (   20.27 ms per token,    49.34 tokens per second)",
+      "0.12.612.990 I slot print_timing: id  0 | task 390 |        eval time =    2174.61 ms /   128 tokens (   17.12 ms per token,    58.40 tokens per second)",
+      "0.13.119.826 I slot print_timing: id  0 | task 519 | prompt eval time =      55.31 ms /   149 tokens (    0.37 ms per token,  2693.91 tokens per second)",
+      "0.13.119.831 I slot print_timing: id  0 | task 519 |        eval time =     226.38 ms /    20 tokens (   11.91 ms per token,    83.93 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-05.log",
+    "lines": [
+      "0.00.077.778 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.077.826 I bel config: ctx=16384 kv=q4_0/q4_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.356.559 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'",
+      "0.01.363.211 I srv  server_run_i: model loaded",
+      "0.03.520.632 I slot print_timing: id  0 | task 0 | prompt eval time =     418.99 ms /  1313 tokens (    0.32 ms per token,  3133.76 tokens per second)",
+      "0.03.520.639 I slot print_timing: id  0 | task 0 |        eval time =    1609.19 ms /   128 tokens (   12.67 ms per token,    78.92 tokens per second)",
+      "0.05.208.503 I slot print_timing: id  0 | task 129 | prompt eval time =      13.05 ms /     1 tokens (   13.05 ms per token,    76.61 tokens per second)",
+      "0.05.208.511 I slot print_timing: id  0 | task 129 |        eval time =    1606.31 ms /   128 tokens (   12.65 ms per token,    79.06 tokens per second)",
+      "0.10.296.376 I slot print_timing: id  0 | task 258 | prompt eval time =    2816.97 ms /  7813 tokens (    0.36 ms per token,  2773.55 tokens per second)",
+      "0.10.296.380 I slot print_timing: id  0 | task 258 |        eval time =    2189.86 ms /   128 tokens (   17.24 ms per token,    57.99 tokens per second)",
+      "0.12.587.650 I slot print_timing: id  0 | task 390 | prompt eval time =      20.62 ms /     1 tokens (   20.62 ms per token,    48.49 tokens per second)",
+      "0.12.587.660 I slot print_timing: id  0 | task 390 |        eval time =    2185.43 ms /   128 tokens (   17.21 ms per token,    58.11 tokens per second)",
+      "0.13.006.083 I slot print_timing: id  0 | task 519 | prompt eval time =      55.03 ms /   149 tokens (    0.37 ms per token,  2707.81 tokens per second)",
+      "0.13.006.089 I slot print_timing: id  0 | task 519 |        eval time =     226.96 ms /    20 tokens (   11.95 ms per token,    83.71 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-06.log",
+    "lines": [
+      "0.00.084.744 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.084.784 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.03.615.924 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.03.623.065 I srv  server_run_i: model loaded",
+      "0.06.876.717 I slot print_timing: id  0 | task 0 | prompt eval time =     786.78 ms /  1313 tokens (    0.60 ms per token,  1668.83 tokens per second)",
+      "0.06.876.724 I slot print_timing: id  0 | task 0 |        eval time =    1526.63 ms /   128 tokens (   12.02 ms per token,    83.19 tokens per second)",
+      "0.08.534.836 I slot print_timing: id  0 | task 129 | prompt eval time =      12.45 ms /     1 tokens (   12.45 ms per token,    80.30 tokens per second)",
+      "0.08.534.843 I slot print_timing: id  0 | task 129 |        eval time =    1522.03 ms /   128 tokens (   11.98 ms per token,    83.44 tokens per second)",
+      "0.13.254.053 I slot print_timing: id  0 | task 258 | prompt eval time =    2707.78 ms /  7813 tokens (    0.35 ms per token,  2885.38 tokens per second)",
+      "0.13.254.060 I slot print_timing: id  0 | task 258 |        eval time =    1892.45 ms /   128 tokens (   14.90 ms per token,    67.11 tokens per second)",
+      "0.15.312.534 I slot print_timing: id  0 | task 390 | prompt eval time =      17.79 ms /     1 tokens (   17.79 ms per token,    56.21 tokens per second)",
+      "0.15.312.541 I slot print_timing: id  0 | task 390 |        eval time =    1890.95 ms /   128 tokens (   14.89 ms per token,    67.16 tokens per second)",
+      "0.16.104.569 I slot print_timing: id  0 | task 519 | prompt eval time =      52.74 ms /   149 tokens (    0.35 ms per token,  2825.39 tokens per second)",
+      "0.16.104.576 I slot print_timing: id  0 | task 519 |        eval time =     219.85 ms /    20 tokens (   11.57 ms per token,    86.42 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-07.log",
+    "lines": [
+      "0.00.087.247 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.087.285 I bel config: ctx=32768 kv=q8_0/q8_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.454.473 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.01.461.598 I srv  server_run_i: model loaded",
+      "0.04.533.412 I slot print_timing: id  0 | task 0 | prompt eval time =     417.34 ms /  1313 tokens (    0.32 ms per token,  3146.10 tokens per second)",
+      "0.04.533.419 I slot print_timing: id  0 | task 0 |        eval time =    1607.58 ms /   128 tokens (   12.66 ms per token,    79.00 tokens per second)",
+      "0.06.230.478 I slot print_timing: id  0 | task 129 | prompt eval time =      13.17 ms /     1 tokens (   13.17 ms per token,    75.93 tokens per second)",
+      "0.06.230.485 I slot print_timing: id  0 | task 129 |        eval time =    1604.39 ms /   128 tokens (   12.63 ms per token,    79.16 tokens per second)",
+      "0.11.315.747 I slot print_timing: id  0 | task 258 | prompt eval time =    2833.82 ms /  7813 tokens (    0.36 ms per token,  2757.05 tokens per second)",
+      "0.11.315.754 I slot print_timing: id  0 | task 258 |        eval time =    2178.06 ms /   128 tokens (   17.15 ms per token,    58.31 tokens per second)",
+      "0.13.592.284 I slot print_timing: id  0 | task 390 | prompt eval time =      20.50 ms /     1 tokens (   20.50 ms per token,    48.78 tokens per second)",
+      "0.13.592.290 I slot print_timing: id  0 | task 390 |        eval time =    2175.59 ms /   128 tokens (   17.13 ms per token,    58.37 tokens per second)",
+      "0.14.064.791 I slot print_timing: id  0 | task 519 | prompt eval time =      55.38 ms /   149 tokens (    0.37 ms per token,  2690.65 tokens per second)",
+      "0.14.064.798 I slot print_timing: id  0 | task 519 |        eval time =     226.48 ms /    20 tokens (   11.92 ms per token,    83.89 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-08.log",
+    "lines": [
+      "0.00.082.696 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.082.750 I bel config: ctx=32768 kv=q4_0/q4_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.375.728 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.01.382.146 I srv  server_run_i: model loaded",
+      "0.03.507.979 I slot print_timing: id  0 | task 0 | prompt eval time =     417.78 ms /  1313 tokens (    0.32 ms per token,  3142.80 tokens per second)",
+      "0.03.507.985 I slot print_timing: id  0 | task 0 |        eval time =    1610.98 ms /   128 tokens (   12.68 ms per token,    78.83 tokens per second)",
+      "0.05.191.895 I slot print_timing: id  0 | task 129 | prompt eval time =      13.05 ms /     1 tokens (   13.05 ms per token,    76.63 tokens per second)",
+      "0.05.191.903 I slot print_timing: id  0 | task 129 |        eval time =    1606.96 ms /   128 tokens (   12.65 ms per token,    79.03 tokens per second)",
+      "0.10.269.706 I slot print_timing: id  0 | task 258 | prompt eval time =    2819.03 ms /  7813 tokens (    0.36 ms per token,  2771.52 tokens per second)",
+      "0.10.269.713 I slot print_timing: id  0 | task 258 |        eval time =    2186.49 ms /   128 tokens (   17.22 ms per token,    58.08 tokens per second)",
+      "0.12.559.129 I slot print_timing: id  0 | task 390 | prompt eval time =      20.47 ms /     1 tokens (   20.47 ms per token,    48.85 tokens per second)",
+      "0.12.559.134 I slot print_timing: id  0 | task 390 |        eval time =    2186.58 ms /   128 tokens (   17.22 ms per token,    58.08 tokens per second)",
+      "0.12.997.397 I slot print_timing: id  0 | task 519 | prompt eval time =      54.95 ms /   149 tokens (    0.37 ms per token,  2711.51 tokens per second)",
+      "0.12.997.403 I slot print_timing: id  0 | task 519 |        eval time =     225.47 ms /    20 tokens (   11.87 ms per token,    84.27 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-09.log",
+    "lines": [
+      "0.00.077.899 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.077.940 I bel config: ctx=65536 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.10.758.469 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'",
+      "0.10.768.704 I srv  server_run_i: model loaded",
+      "0.15.024.198 I slot print_timing: id  0 | task 0 | prompt eval time =    1628.71 ms /  1313 tokens (    1.24 ms per token,   806.16 tokens per second)",
+      "0.15.024.205 I slot print_timing: id  0 | task 0 |        eval time =    1836.33 ms /   128 tokens (   14.46 ms per token,    69.16 tokens per second)",
+      "0.17.110.156 I slot print_timing: id  0 | task 129 | prompt eval time =      14.83 ms /     1 tokens (   14.83 ms per token,    67.43 tokens per second)",
+      "0.17.110.163 I slot print_timing: id  0 | task 129 |        eval time =    1868.29 ms /   128 tokens (   14.71 ms per token,    67.98 tokens per second)",
+      "0.32.611.478 I slot print_timing: id  0 | task 258 | prompt eval time =   12092.50 ms /  7813 tokens (    1.55 ms per token,   646.10 tokens per second)",
+      "0.32.611.484 I slot print_timing: id  0 | task 258 |        eval time =    3220.04 ms /   128 tokens (   25.35 ms per token,    39.44 tokens per second)",
+      "0.35.929.562 I slot print_timing: id  0 | task 390 | prompt eval time =      28.36 ms /     1 tokens (   28.36 ms per token,    35.26 tokens per second)",
+      "0.35.929.568 I slot print_timing: id  0 | task 390 |        eval time =    3194.03 ms /   128 tokens (   25.15 ms per token,    39.76 tokens per second)",
+      "0.36.772.662 I slot print_timing: id  0 | task 519 | prompt eval time =     168.90 ms /   149 tokens (    1.13 ms per token,   882.16 tokens per second)",
+      "0.36.772.669 I slot print_timing: id  0 | task 519 |        eval time =     231.45 ms /    20 tokens (   12.18 ms per token,    82.09 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-10.log",
+    "lines": [
+      "0.00.084.733 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.084.771 I bel config: ctx=65536 kv=q8_0/q8_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.03.749.097 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'",
+      "0.03.756.393 I srv  server_run_i: model loaded",
+      "0.06.757.028 I slot print_timing: id  0 | task 0 | prompt eval time =     545.88 ms /  1313 tokens (    0.42 ms per token,  2405.31 tokens per second)",
+      "0.06.757.035 I slot print_timing: id  0 | task 0 |        eval time =    1607.69 ms /   128 tokens (   12.66 ms per token,    79.00 tokens per second)",
+      "0.08.515.585 I slot print_timing: id  0 | task 129 | prompt eval time =      13.10 ms /     1 tokens (   13.10 ms per token,    76.37 tokens per second)",
+      "0.08.515.592 I slot print_timing: id  0 | task 129 |        eval time =    1605.71 ms /   128 tokens (   12.64 ms per token,    79.09 tokens per second)",
+      "0.13.766.745 I slot print_timing: id  0 | task 258 | prompt eval time =    2949.02 ms /  7813 tokens (    0.38 ms per token,  2649.36 tokens per second)",
+      "0.13.766.751 I slot print_timing: id  0 | task 258 |        eval time =    2177.47 ms /   128 tokens (   17.15 ms per token,    58.32 tokens per second)",
+      "0.16.080.525 I slot print_timing: id  0 | task 390 | prompt eval time =      20.42 ms /     1 tokens (   20.42 ms per token,    48.96 tokens per second)",
+      "0.16.080.531 I slot print_timing: id  0 | task 390 |        eval time =    2176.82 ms /   128 tokens (   17.14 ms per token,    58.34 tokens per second)",
+      "0.16.725.834 I slot print_timing: id  0 | task 519 | prompt eval time =      55.77 ms /   149 tokens (    0.37 ms per token,  2671.50 tokens per second)",
+      "0.16.725.841 I slot print_timing: id  0 | task 519 |        eval time =     226.08 ms /    20 tokens (   11.90 ms per token,    84.04 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-11.log",
+    "lines": [
+      "0.00.080.427 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.080.467 I bel config: ctx=65536 kv=q4_0/q4_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.481.028 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'",
+      "0.01.488.409 I srv  server_run_i: model loaded",
+      "0.04.506.844 I slot print_timing: id  0 | task 0 | prompt eval time =     413.40 ms /  1313 tokens (    0.31 ms per token,  3176.12 tokens per second)",
+      "0.04.506.851 I slot print_timing: id  0 | task 0 |        eval time =    1609.88 ms /   128 tokens (   12.68 ms per token,    78.89 tokens per second)",
+      "0.06.218.350 I slot print_timing: id  0 | task 129 | prompt eval time =      12.97 ms /     1 tokens (   12.97 ms per token,    77.10 tokens per second)",
+      "0.06.218.356 I slot print_timing: id  0 | task 129 |        eval time =    1606.60 ms /   128 tokens (   12.65 ms per token,    79.05 tokens per second)",
+      "0.11.290.900 I slot print_timing: id  0 | task 258 | prompt eval time =    2813.34 ms /  7813 tokens (    0.36 ms per token,  2777.13 tokens per second)",
+      "0.11.290.907 I slot print_timing: id  0 | task 258 |        eval time =    2187.35 ms /   128 tokens (   17.22 ms per token,    58.06 tokens per second)",
+      "0.13.573.904 I slot print_timing: id  0 | task 390 | prompt eval time =      20.23 ms /     1 tokens (   20.23 ms per token,    49.42 tokens per second)",
+      "0.13.573.911 I slot print_timing: id  0 | task 390 |        eval time =    2184.75 ms /   128 tokens (   17.20 ms per token,    58.13 tokens per second)",
+      "0.14.005.657 I slot print_timing: id  0 | task 519 | prompt eval time =      54.92 ms /   149 tokens (    0.37 ms per token,  2713.09 tokens per second)",
+      "0.14.005.664 I slot print_timing: id  0 | task 519 |        eval time =     226.09 ms /    20 tokens (   11.90 ms per token,    84.04 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-12.log",
+    "lines": [
+      "0.00.105.546 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.105.607 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.03.878.098 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.03.884.947 I srv  server_run_i: model loaded",
+      "0.06.816.951 I slot print_timing: id  0 | task 0 | prompt eval time =     780.33 ms /  1313 tokens (    0.59 ms per token,  1682.61 tokens per second)",
+      "0.06.816.957 I slot print_timing: id  0 | task 0 |        eval time =    1521.11 ms /   128 tokens (   11.98 ms per token,    83.49 tokens per second)",
+      "0.08.486.140 I slot print_timing: id  0 | task 129 | prompt eval time =      12.34 ms /     1 tokens (   12.34 ms per token,    81.06 tokens per second)",
+      "0.08.486.147 I slot print_timing: id  0 | task 129 |        eval time =    1518.73 ms /   128 tokens (   11.96 ms per token,    83.62 tokens per second)",
+      "0.13.143.334 I slot print_timing: id  0 | task 258 | prompt eval time =    2645.15 ms /  7813 tokens (    0.34 ms per token,  2953.71 tokens per second)",
+      "0.13.143.340 I slot print_timing: id  0 | task 258 |        eval time =    1879.91 ms /   128 tokens (   14.80 ms per token,    67.56 tokens per second)",
+      "0.15.214.254 I slot print_timing: id  0 | task 390 | prompt eval time =      17.62 ms /     1 tokens (   17.62 ms per token,    56.74 tokens per second)",
+      "0.15.214.262 I slot print_timing: id  0 | task 390 |        eval time =    1878.40 ms /   128 tokens (   14.79 ms per token,    67.61 tokens per second)",
+      "0.16.119.758 I slot print_timing: id  0 | task 519 | prompt eval time =     143.07 ms /   149 tokens (    0.96 ms per token,  1041.47 tokens per second)",
+      "0.16.119.766 I slot print_timing: id  0 | task 519 |        eval time =     217.76 ms /    20 tokens (   11.46 ms per token,    87.25 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-13.log",
+    "lines": [
+      "0.00.083.800 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.083.849 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.03.538.507 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.03.545.063 I srv  server_run_i: model loaded",
+      "0.06.857.969 I slot print_timing: id  0 | task 0 | prompt eval time =     757.93 ms /  1313 tokens (    0.58 ms per token,  1732.35 tokens per second)",
+      "0.06.857.975 I slot print_timing: id  0 | task 0 |        eval time =    1523.57 ms /   128 tokens (   12.00 ms per token,    83.36 tokens per second)",
+      "0.08.512.653 I slot print_timing: id  0 | task 129 | prompt eval time =      12.39 ms /     1 tokens (   12.39 ms per token,    80.70 tokens per second)",
+      "0.08.512.661 I slot print_timing: id  0 | task 129 |        eval time =    1519.23 ms /   128 tokens (   11.96 ms per token,    83.59 tokens per second)",
+      "0.13.285.722 I slot print_timing: id  0 | task 258 | prompt eval time =    2688.43 ms /  7813 tokens (    0.34 ms per token,  2906.16 tokens per second)",
+      "0.13.285.729 I slot print_timing: id  0 | task 258 |        eval time =    1892.20 ms /   128 tokens (   14.90 ms per token,    67.12 tokens per second)",
+      "0.15.365.547 I slot print_timing: id  0 | task 390 | prompt eval time =      17.57 ms /     1 tokens (   17.57 ms per token,    56.90 tokens per second)",
+      "0.15.365.554 I slot print_timing: id  0 | task 390 |        eval time =    1888.44 ms /   128 tokens (   14.87 ms per token,    67.25 tokens per second)",
+      "0.16.122.493 I slot print_timing: id  0 | task 519 | prompt eval time =      53.07 ms /   149 tokens (    0.36 ms per token,  2807.67 tokens per second)",
+      "0.16.122.499 I slot print_timing: id  0 | task 519 |        eval time =     219.06 ms /    20 tokens (   11.53 ms per token,    86.73 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-14.log",
+    "lines": [
+      "0.00.081.286 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.081.341 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.04.005.193 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.04.011.904 I srv  server_run_i: model loaded",
+      "0.06.938.987 I slot print_timing: id  0 | task 0 | prompt eval time =     806.80 ms /  1313 tokens (    0.61 ms per token,  1627.43 tokens per second)",
+      "0.06.938.993 I slot print_timing: id  0 | task 0 |        eval time =    1523.36 ms /   128 tokens (   11.99 ms per token,    83.37 tokens per second)",
+      "0.08.642.978 I slot print_timing: id  0 | task 129 | prompt eval time =      12.50 ms /     1 tokens (   12.50 ms per token,    80.01 tokens per second)",
+      "0.08.642.985 I slot print_timing: id  0 | task 129 |        eval time =    1520.34 ms /   128 tokens (   11.97 ms per token,    83.53 tokens per second)",
+      "0.13.601.779 I slot print_timing: id  0 | task 258 | prompt eval time =    2911.32 ms /  7813 tokens (    0.37 ms per token,  2683.66 tokens per second)",
+      "0.13.601.786 I slot print_timing: id  0 | task 258 |        eval time =    1891.54 ms /   128 tokens (   14.89 ms per token,    67.14 tokens per second)",
+      "0.15.677.472 I slot print_timing: id  0 | task 388 | prompt eval time =      17.68 ms /     1 tokens (   17.68 ms per token,    56.55 tokens per second)",
+      "0.15.677.479 I slot print_timing: id  0 | task 388 |        eval time =    1889.64 ms /   128 tokens (   14.88 ms per token,    67.21 tokens per second)",
+      "0.16.380.758 I slot print_timing: id  0 | task 517 | prompt eval time =      52.92 ms /   149 tokens (    0.36 ms per token,  2815.46 tokens per second)",
+      "0.16.380.764 I slot print_timing: id  0 | task 517 |        eval time =     218.26 ms /    20 tokens (   11.49 ms per token,    87.05 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-15.log",
+    "lines": [
+      "0.00.085.011 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.085.053 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.14.215.203 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.14.222.244 I srv  server_run_i: model loaded",
+      "0.17.846.629 I slot print_timing: id  0 | task 0 | prompt eval time =    1595.90 ms /  1313 tokens (    1.22 ms per token,   822.73 tokens per second)",
+      "0.17.846.636 I slot print_timing: id  0 | task 0 |        eval time =    1711.27 ms /   128 tokens (   13.47 ms per token,    74.21 tokens per second)",
+      "0.19.606.444 I slot print_timing: id  0 | task 129 | prompt eval time =      13.62 ms /     1 tokens (   13.62 ms per token,    73.41 tokens per second)",
+      "0.19.606.451 I slot print_timing: id  0 | task 129 |        eval time =    1677.42 ms /   128 tokens (   13.21 ms per token,    75.71 tokens per second)",
+      "0.33.736.498 I slot print_timing: id  0 | task 258 | prompt eval time =   11570.81 ms /  7813 tokens (    1.48 ms per token,   675.23 tokens per second)",
+      "0.33.736.504 I slot print_timing: id  0 | task 258 |        eval time =    2477.20 ms /   128 tokens (   19.51 ms per token,    51.27 tokens per second)",
+      "0.36.307.118 I slot print_timing: id  0 | task 390 | prompt eval time =      22.11 ms /     1 tokens (   22.11 ms per token,    45.22 tokens per second)",
+      "0.36.307.125 I slot print_timing: id  0 | task 390 |        eval time =    2453.03 ms /   128 tokens (   19.32 ms per token,    51.77 tokens per second)",
+      "0.37.047.052 I slot print_timing: id  0 | task 519 | prompt eval time =      58.19 ms /   149 tokens (    0.39 ms per token,  2560.75 tokens per second)",
+      "0.37.047.059 I slot print_timing: id  0 | task 519 |        eval time =     237.91 ms /    20 tokens (   12.52 ms per token,    79.86 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-16.log",
+    "lines": [
+      "0.00.078.111 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.078.151 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.03.118.001 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.03.127.140 I srv  server_run_i: model loaded",
+      "0.05.974.890 I slot print_timing: id  0 | task 0 | prompt eval time =     725.03 ms /  1313 tokens (    0.55 ms per token,  1810.96 tokens per second)",
+      "0.05.974.896 I slot print_timing: id  0 | task 0 |        eval time =    1678.91 ms /   128 tokens (   13.22 ms per token,    75.64 tokens per second)",
+      "0.07.800.238 I slot print_timing: id  0 | task 129 | prompt eval time =      13.56 ms /     1 tokens (   13.56 ms per token,    73.77 tokens per second)",
+      "0.07.800.243 I slot print_timing: id  0 | task 129 |        eval time =    1674.80 ms /   128 tokens (   13.19 ms per token,    75.83 tokens per second)",
+      "0.12.545.877 I slot print_timing: id  0 | task 258 | prompt eval time =    2576.95 ms /  7813 tokens (    0.33 ms per token,  3031.87 tokens per second)",
+      "0.12.545.883 I slot print_timing: id  0 | task 258 |        eval time =    2030.77 ms /   128 tokens (   15.99 ms per token,    62.54 tokens per second)",
+      "0.14.745.261 I slot print_timing: id  0 | task 390 | prompt eval time =      17.72 ms /     1 tokens (   17.72 ms per token,    56.42 tokens per second)",
+      "0.14.745.268 I slot print_timing: id  0 | task 390 |        eval time =    2031.36 ms /   128 tokens (   15.99 ms per token,    62.52 tokens per second)",
+      "0.15.507.236 I slot print_timing: id  0 | task 519 | prompt eval time =      99.94 ms /   149 tokens (    0.67 ms per token,  1490.89 tokens per second)",
+      "0.15.507.243 I slot print_timing: id  0 | task 519 |        eval time =     239.25 ms /    20 tokens (   12.59 ms per token,    79.41 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-17.log",
+    "lines": [
+      "0.00.076.129 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.076.169 I bel config: ctx=32768 kv=f16/f16 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.02.086.741 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.02.093.289 I srv  server_run_i: model loaded",
+      "0.07.645.995 I slot print_timing: id  0 | task 0 | prompt eval time =     636.96 ms /  1313 tokens (    0.49 ms per token,  2061.35 tokens per second)",
+      "0.07.646.005 I slot print_timing: id  0 | task 0 |        eval time =    4516.10 ms /   128 tokens (   35.56 ms per token,    28.12 tokens per second)",
+      "0.13.085.384 I slot print_timing: id  0 | task 129 | prompt eval time =      39.49 ms /     1 tokens (   39.49 ms per token,    25.32 tokens per second)",
+      "0.13.085.394 I slot print_timing: id  0 | task 129 |        eval time =    5302.02 ms /   128 tokens (   41.75 ms per token,    23.95 tokens per second)",
+      "0.30.706.805 I slot print_timing: id  0 | task 258 | prompt eval time =    4006.43 ms /  7813 tokens (    0.51 ms per token,  1950.12 tokens per second)",
+      "0.30.706.817 I slot print_timing: id  0 | task 258 |        eval time =   13515.05 ms /   128 tokens (  106.42 ms per token,     9.40 tokens per second)",
+      "0.46.024.487 I slot print_timing: id  0 | task 390 | prompt eval time =     123.90 ms /     1 tokens (  123.90 ms per token,     8.07 tokens per second)",
+      "0.46.024.499 I slot print_timing: id  0 | task 390 |        eval time =   15093.44 ms /   128 tokens (  118.85 ms per token,     8.41 tokens per second)",
+      "0.47.260.621 I slot print_timing: id  0 | task 519 | prompt eval time =     392.10 ms /   149 tokens (    2.63 ms per token,   380.01 tokens per second)",
+      "0.47.260.632 I slot print_timing: id  0 | task 519 |        eval time =     530.35 ms /    20 tokens (   27.91 ms per token,    35.83 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-18.log",
+    "lines": [
+      "0.00.091.662 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.091.708 I bel config: ctx=32768 kv=q8_0/q8_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.502.876 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.01.510.302 I srv  server_run_i: model loaded",
+      "0.04.506.858 I slot print_timing: id  0 | task 0 | prompt eval time =     406.22 ms /  1313 tokens (    0.31 ms per token,  3232.25 tokens per second)",
+      "0.04.506.865 I slot print_timing: id  0 | task 0 |        eval time =    1602.57 ms /   128 tokens (   12.62 ms per token,    79.25 tokens per second)",
+      "0.06.226.942 I slot print_timing: id  0 | task 129 | prompt eval time =      13.17 ms /     1 tokens (   13.17 ms per token,    75.92 tokens per second)",
+      "0.06.226.947 I slot print_timing: id  0 | task 129 |        eval time =    1598.64 ms /   128 tokens (   12.59 ms per token,    79.44 tokens per second)",
+      "0.11.180.914 I slot print_timing: id  0 | task 258 | prompt eval time =    2701.51 ms /  7813 tokens (    0.35 ms per token,  2892.09 tokens per second)",
+      "0.11.180.920 I slot print_timing: id  0 | task 258 |        eval time =    2170.45 ms /   128 tokens (   17.09 ms per token,    58.51 tokens per second)",
+      "0.13.456.974 I slot print_timing: id  0 | task 390 | prompt eval time =      20.30 ms /     1 tokens (   20.30 ms per token,    49.26 tokens per second)",
+      "0.13.456.982 I slot print_timing: id  0 | task 390 |        eval time =    2171.24 ms /   128 tokens (   17.10 ms per token,    58.49 tokens per second)",
+      "0.13.932.758 I slot print_timing: id  0 | task 519 | prompt eval time =      55.59 ms /   149 tokens (    0.37 ms per token,  2680.48 tokens per second)",
+      "0.13.932.764 I slot print_timing: id  0 | task 519 |        eval time =     226.37 ms /    20 tokens (   11.91 ms per token,    83.93 tokens per second)"
+    ]
+  },
+  {
+    "log": "server-19.log",
+    "lines": [
+      "0.00.081.664 I srv    load_model: loading model 'Qwen3-4B-Instruct-2507-Q5_K_M.gguf'",
+      "0.00.081.706 I bel config: ctx=32768 kv=q4_0/q4_0 placement=host host_mib=0 hot_mib=0 expert_cache_mib=0 prefill_min=512 prefill_ubatch=0 graph_min_free_mib=256 verify=sequential",
+      "0.01.434.520 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'",
+      "0.01.441.214 I srv  server_run_i: model loaded",
+      "0.04.528.710 I slot print_timing: id  0 | task 0 | prompt eval time =     404.30 ms /  1313 tokens (    0.31 ms per token,  3247.57 tokens per second)",
+      "0.04.528.716 I slot print_timing: id  0 | task 0 |        eval time =    1607.85 ms /   128 tokens (   12.66 ms per token,    78.99 tokens per second)",
+      "0.06.214.140 I slot print_timing: id  0 | task 129 | prompt eval time =      13.06 ms /     1 tokens (   13.06 ms per token,    76.55 tokens per second)",
+      "0.06.214.147 I slot print_timing: id  0 | task 129 |        eval time =    1605.71 ms /   128 tokens (   12.64 ms per token,    79.09 tokens per second)",
+      "0.11.173.688 I slot print_timing: id  0 | task 258 | prompt eval time =    2695.28 ms /  7813 tokens (    0.34 ms per token,  2898.77 tokens per second)",
+      "0.11.173.694 I slot print_timing: id  0 | task 258 |        eval time =    2188.99 ms /   128 tokens (   17.24 ms per token,    58.02 tokens per second)",
+      "0.13.449.951 I slot print_timing: id  0 | task 390 | prompt eval time =      20.55 ms /     1 tokens (   20.55 ms per token,    48.67 tokens per second)",
+      "0.13.449.958 I slot print_timing: id  0 | task 390 |        eval time =    2183.97 ms /   128 tokens (   17.20 ms per token,    58.15 tokens per second)",
+      "0.13.870.386 I slot print_timing: id  0 | task 519 | prompt eval time =      55.80 ms /   149 tokens (    0.37 ms per token,  2670.25 tokens per second)",
+      "0.13.870.393 I slot print_timing: id  0 | task 519 |        eval time =     227.04 ms /    20 tokens (   11.95 ms per token,    83.69 tokens per second)"
+    ]
+  }
+]

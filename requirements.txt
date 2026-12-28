@@ -1,0 +1,2 @@
+# Only the live GPU sweep needs this dependency.
+psutil>=5.9
