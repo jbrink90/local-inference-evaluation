@@ -1,0 +1,17 @@
+{
+  "sources_sha256": {
+    "local-llm-backend-benchmarks/suites/tool_contract/benchmark.py": "1722a5f35cabaff7cbcd83f2ea6bf61c05ce3443a10915078c84aa6c78d59546",
+    "local-llm-backend-benchmarks/suites/tool_contract/fixtures.py": "2705a274da504932bca6d97f80b66005c2f4e144313532d653644c61033f75ca",
+    "local-llm-backend-benchmarks/suites/tool_contract/PROTOCOL.md": "740c804efe2fb7d9babef3c7ab280525bd9ee8bb20c1427c9968a253bbef1d24",
+    "tool-contract-benchmark/test_local.py": "43662e3eebe893425e4bcfb5c1a8070ea969b250a0164979d8dec2187feb1dd6",
+    "tool-contract-benchmark/test_integration.py": "2413ad1a7fb347ffc3bfc9afc1fa743740170b5f3ea8a01e041000d5a6c90650",
+    "betelgeuse-30b-32k-contract/config.json": "cfebd931a510cfcd600466b2829aa5ee195e38b39caf0d7a5156a33484f002da",
+    "betelgeuse-30b-32k-contract/cases.json": "debf5286e473d0c1fc48631d4b0d39039735ab49a3d6d519fdf3074c79916078",
+    "betelgeuse-30b-32k-contract/results.jsonl": "173f01cf65edb9283d5147eca2d4d8988078a00376e2765454798742de7ddc01",
+    "betelgeuse-30b-32k-contract/summary.json": "0fce404815890b83dd91f710b055020974abe9e77132f322116ef6e236d11ba2",
+    "betelgeuse-30b-32k-contract/summary.md": "cf88748b8dcdc85f140128cb849eba833686c44122c3a748d0952562225d82b6"
+  },
+  "transformations": [
+    "Tool contract files copied verbatim."
+  ]
+}

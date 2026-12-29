@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verify import EVIDENCE, check_archive, check_delegation, check_gpu, check_tools, load
+from verify import EVIDENCE, check_archive, check_delegation, check_gpu, load
 
 
 class EvidenceTest(unittest.TestCase):
@@ -16,31 +16,12 @@ class EvidenceTest(unittest.TestCase):
         check_archive()
         check_delegation(self.receipt)
         check_gpu(load(EVIDENCE / "gpu" / "results.json"))
-        check_tools(self.records())
-
-    @staticmethod
-    def records():
-        path = EVIDENCE / "tool_contract" / "results.jsonl"
-        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
     def test_duplicate_gpu_profile(self):
         rows = load(EVIDENCE / "gpu" / "results.json")
         rows[-1] = rows[0]
         with self.assertRaisesRegex(ValueError, "distinct"):
             check_gpu(rows)
-
-    def test_missing_tool_repetition(self):
-        rows = self.records()
-        rows[-1] = rows[0]
-        with self.assertRaisesRegex(ValueError, "schedule"):
-            check_tools(rows)
-
-    def test_rescore_arguments_even_when_record_says_pass(self):
-        rows = self.records()
-        row = next(r for r in rows if r["variant"] == "native" and r["case"] == "web_count")
-        row["raw_tool_calls"][0]["function"]["arguments"] = '{"query":"RustingStrata","count":7}'
-        with self.assertRaisesRegex(ValueError, "replay"):
-            check_tools(rows)
 
     def test_hosted_worker(self):
         self.receipt["sessions"][1]["modelProvider"] = "openai"

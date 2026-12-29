@@ -1,0 +1,5 @@
+# Paired tool responses
+
+[Tool responses](tool_contract/results.jsonl) include both arms in their original order. Filter on variant=native for the 120 native requests. Of 24 cases, 16 require a mock function and eight require abstaining. Five repetitions yield 80 structured function requests and 40 direct answers. The strict native score checks the expected action, schema, and case-specific constraints. An abstention requires a nonempty response without a tool request. The scorer does not establish the factual quality of free-text answers. A second [compact-format arm](tool_contract/summary.md) measures a different output protocol.
+
+The archive comes from local-llm-backend-benchmarks/results/betelgeuse-30b-32k-contract. [Source digests](provenance.json) identify the original client runner and records. The runner and server regression tests here come from RustingStrataFork commit d7dbd0b, tools/tool-contract-benchmark. We retain the original client fixtures, single-turn prompts and argument validator for the archived comparison. The verifier replays both formats against the saved outputs. No RustingStrata server measurements are included.

@@ -1,7 +1,5 @@
-"""Recheck the three local inference claims using saved records only."""
+"""Check GPU and gateway records offline."""
 import argparse
-from collections import Counter
-from dataclasses import asdict
 from hashlib import sha256
 import json
 import math
@@ -10,9 +8,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / "evidence"
-sys.path.insert(0, str(ROOT / "suites" / "tool_contract"))
-from benchmark import evaluate, parse_output
-from fixtures import get_cases, get_tools
 
 
 def require(condition, reason):
@@ -36,8 +31,6 @@ def check_archive():
     files = {p.relative_to(EVIDENCE).as_posix() for p in EVIDENCE.rglob("*")
              if p.is_file() and p.name != "SHA256SUMS"}
     require(files == seen, "Incomplete archive manifest")
-    require(load(EVIDENCE / "tool_contract" / "cases.json") == [asdict(c) for c in get_cases("standard")],
-            "Current fixtures differ from the saved case definitions")
 
 
 def check_gpu(rows):
@@ -57,34 +50,6 @@ def check_gpu(rows):
                     value = row[prefix + metric]
                     require(math.isfinite(value) and value > 0, f"Missing timing at row {i}")
     return f"GPU: {len(profiles)} distinct configurations passed on one GPU, 4 timed requests per configuration."
-
-
-def check_tools(rows):
-    cases = {case.id: case for case in get_cases("standard")}
-    tools = get_tools(19)
-    expected = {(key, rep, variant) for key in cases for rep in range(1, 6)
-                for variant in ("native", "compact")}
-    keys = [(r["case"], r["repetition"], r["variant"]) for r in rows]
-    require(len(cases) == 24 and len(rows) == 240 and set(keys) == expected,
-            "Incomplete or duplicated 24-case, five-repeat paired schedule")
-    passes = Counter()
-    called = 0
-    for row in rows:
-        case, variant = cases[row["case"]], row["variant"]
-        require(row["catalog_size"] == 19 and row["expected_tool"] == case.tool,
-                f"Fixture mismatch for {case.id}")
-        require(row["response_error"] is False and row["raw_response_truncated"] is False,
-                f"Missing or truncated evidence for {case.id}")
-        message = {"content": row["raw_response_content"], "tool_calls": row["raw_tool_calls"]}
-        parsed = parse_output(variant, {"choices": [{"message": message}]})
-        scored = evaluate(case, parsed, tools)
-        require(scored["passed"] is row["passed"], f"Saved grade differs from replay for {case.id}")
-        passes[variant] += scored["passed"]
-        if variant == "native" and parsed["kind"] == "tool":
-            called += 1
-    require(passes["native"] == 120 and called == 80, "Native tool contract baseline missed")
-    return (f"Tools: {passes['native']}/120 native tests passed ({called} function requests, "
-            f"{120 - called} correct abstentions). Compact strict: {passes['compact']}/120.")
 
 
 def read_gateway_log(path):
@@ -153,21 +118,16 @@ def check_delegation(run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gpu", type=Path, help="Check a new GPU results.json")
-    parser.add_argument("--tools", type=Path, help="Rescore a new 19-tool, five-repeat results.jsonl")
     parser.add_argument("--gateway-log", type=Path, help="Check a new gateway JSONL log")
     args = parser.parse_args()
     try:
-        if not (args.gpu or args.tools or args.gateway_log):
+        if not (args.gpu or args.gateway_log):
             check_archive()
             print("Archive checksums match.")
             args.gpu = EVIDENCE / "gpu" / "results.json"
-            args.tools = EVIDENCE / "tool_contract" / "results.jsonl"
             print(check_delegation(load(EVIDENCE / "delegation" / "receipt.json")))
         if args.gpu:
             print(check_gpu(load(args.gpu)))
-        if args.tools:
-            rows = [json.loads(line) for line in args.tools.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-            print(check_tools(rows))
         if args.gateway_log:
             print(check_delegation(read_gateway_log(args.gateway_log)))
     except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
