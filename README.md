@@ -1,14 +1,38 @@
 # Local Inference Evaluation Suite
 
-This repository brings together three existing benchmarks for local model serving, function calling, and OpenClaw delegation. You can check the saved results with Python alone. Live runs have separate commands so the GPU server and gateway can run on different machines.
+[Local inference benchmarking](#experiment-1-local-inference-benchmarking) measures serving performance and checks multi-agent delegation. [Prompt minimization](#experiment-2-prompt-minimization) compares two ways to present the same tools to a model. Both experiments have saved results you can verify offline.
+
+## Experiment 1. Local inference benchmarking
+
+How do server settings affect throughput, and can a local executive delegate work end to end?
 
 | Benchmark | Recorded result | Evidence |
 | --- | --- | --- |
 | GPU tuning | 20 distinct configurations on one NVIDIA RTX 3060 12 GiB. All 20 completed the timing and lookup checks. | [Configuration rows](evidence/gpu/results.json) · [Server excerpts](evidence/gpu/server-starts.json) |
-| Native tool calling | 120/120 strict native tests passed across 24 prompts and five repetitions. The model requested a function 80 times and correctly answered directly 40 times. Compact JSON passed 110/120 under strict scoring. | [All 240 responses](evidence/tool_contract/results.jsonl) · [Cases](evidence/tool_contract/cases.json) · [Summary](evidence/tool_contract/summary.md) |
 | All-local delegation | One executive spawned two independent workers, both completed on the local Betelgeuse route, and the executive returned both correct values. | [Gateway receipt and session records](evidence/delegation/receipt.json) |
 
-The tool suite uses synthetic functions. Its 120 native decisions include 40 cases where calling a function would have been a mistake. The GPU sweep's separate lookup probes are excluded from that count.
+The [GPU sweep](#gpu-sweep) and [OpenClaw run](#all-local-openclaw-delegation) used Betelgeuse. The GPU sweep included a synthetic lookup probe per configuration. These probes are counted separately from the paired tests below.
+
+## Experiment 2. Prompt minimization
+
+How much prompt space can a compact tool directory save, and how often can the client use the response without repair?
+
+Qwen3-30B-A3B-Instruct-2507 received the same 24 prompts five times per format, with 19 tools available. The native baseline sent full schemas and expected native tool calls. The compact version put a short directory in the system prompt and required JSON output. The runner scored synthetic requests without executing them.
+
+| Format | Total prompt tokens | Mean per request | Strict passes |
+| --- | ---: | ---: | ---: |
+| Native | 192,315 | 1,602.62 | 120/120 (100%) |
+| Compact | 61,155 | 509.62 | 110/120 (91.7%) |
+
+**Compact saved 131,160 prompt tokens (68.2% overall), about 1,093 per request. Strict accuracy fell by 8.3 percentage points.** The median saving across individual pairs was 68.25%.
+
+Both formats selected the correct action in all 120 trials, including 80 function requests and 40 correct abstentions. All ten strict failures involved compact `model_unload` responses. The relaxed parser accepted all ten. Because the response format changed alongside the prompt, this comparison cannot isolate the effect of shortening the prompt alone.
+
+### RustingStrata integration
+
+The [Python runner](suites/tool_contract/benchmark.py) builds the compact prompt and parses replies on the client. The saved comparison ran against Betelgeuse. It requires no RustingStrata patch. Implementing the same idea **inside RustingStrata** did require server changes. The RustingStrataFork repository added opt-in `compact-v1` validation and normalization in `4fce50c`, then bounded repair in `e011308`. The scores above measure the original model responses before server-side repair.
+
+[Run the comparison](#native-and-compact-tool-contracts) · [All 240 responses](evidence/tool_contract/results.jsonl) · [Cases](evidence/tool_contract/cases.json) · [Scoring summary](evidence/tool_contract/summary.md)
 
 ## Verify the saved results first
 
@@ -26,7 +50,7 @@ The verifier checks the [file hashes](evidence/SHA256SUMS), counts unique GPU pr
 
 The archived workstation used Windows, an RTX 3060 with 12 GiB VRAM, approximately 32 GiB RAM, and Betelgeuse v0.10.0 with its CUDA 13 build. The engine, GGUF weights, and OpenClaw gateway are external prerequisites. Set the paths below for your machine. Fresh runs go under the ignored `results/` directory. Use a fresh destination for each trial.
 
-### 1. GPU sweep
+### GPU sweep
 
 The [GPU runner](suites/gpu/betelgeuse_sweep.py) starts a fresh local server for each setting on port 18080 and stops its own server after each trial. It requires NVIDIA's `nvidia-smi` on PATH and the Python package `psutil`. The original GGUF was Qwen3-4B-Instruct-2507-Q5_K_M.
 
@@ -43,7 +67,7 @@ The full sweep starts with 8K, 16K, 32K, and 64K context limits crossed with FP1
 
 Each setting uses two prompts, each run cold and warm, with 128 generated tokens per request. The longer prompt was about 7,813 tokens. The context column measures capacity allocated to the server. A 64K setting run with a 7,813-token prompt establishes performance at that prompt length. The runner samples RAM, VRAM and temperature and records a synthetic city-lookup decision. Resource guards stop a cell at 95% RAM, 98% VRAM, or 85 °C. The results include JSON, CSV, a timing ranking and per-server logs.
 
-### 2. Native and compact tool contracts
+### Native and compact tool contracts
 
 Start the larger model after the GPU sweep has released the GPU. The historical run used Qwen3-30B-A3B-Instruct-2507-Q4_K_M with a 32K context and CPU-resident experts. The following is the reference Windows launch. Leave this terminal running for the tool suite.
 
@@ -68,7 +92,7 @@ The baseline sends 240 requests, with one native and one compact request for eac
 
 Use `--preset smoke` for a short API check. For authenticated inference, supply the token through the process environment variable `STRATA_API_KEY` or choose a different variable name with `--api-key-env`. Use an endpoint URL free of embedded credentials because the runner records the URL in its output. Stop the foreground model server with Ctrl+C when finished.
 
-### 3. All-local OpenClaw delegation
+### All-local OpenClaw delegation
 
 Run [the gateway script](suites/delegation/openclaw_real_gateway_benchmark.cjs) **inside a dedicated OpenClaw test environment** with Node.js 20+, the OpenClaw CLI on PATH, and the gateway's JSON configuration available at `OPENCLAW_CONFIG_PATH` or `~/.openclaw/openclaw.json`. The historical run used a NAS gateway and a local Windows inference host. For a single host, the loopback example below works when both processes share a network namespace. For a NAS, use the private inference URL reachable from that gateway.
 
