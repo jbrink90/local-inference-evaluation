@@ -19,3 +19,6 @@ python -B check_secrets.py --history
 ```
 
 Keep secrets in the process environment or gateway secret store. The scanner checks common credential patterns and sensitive paths. Review new evidence before staging it, especially generated responses, gateway transcripts, and server commands.
+
+My original benchmark data and documentation are available under
+[CC BY 4.0](./LICENSE-DATA.md).
